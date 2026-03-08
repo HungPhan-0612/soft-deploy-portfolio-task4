@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker Study Task Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrapper">
+    <section class="hero">
+      <h1>Docker Study Task Tracker</h1>
+      <p>A small custom web app for Task 4.3. It lets the user add study tasks and shows quick summary statistics.</p>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Add a Task</h2>
+        <form method="POST">
+          <label>Task Title</label>
+          <input type="text" name="title" placeholder="Example: Capture Docker screenshots" required>
+
+          <label>Category</label>
+          <select name="category">
+            <option>Docker</option>
+            <option>Documentation</option>
+            <option>Testing</option>
+            <option>Deployment</option>
+          </select>
+
+          <label>Estimated Minutes</label>
+          <input type="number" name="minutes" min="0" value="15" required>
+
+          <button type="submit">Add Task</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Summary</h2>
+        <div class="stats">
+          <div class="stat">
+            <span>Total Tasks</span>
+            <strong>{{ total_tasks }}</strong>
+          </div>
+          <div class="stat">
+            <span>Total Minutes</span>
+            <strong>{{ total_minutes }}</strong>
+          </div>
+        </div>
+        <p class="note">Data is stored in memory for demonstration purposes. This is suitable for a simple coursework deployment demo.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Current Tasks</h2>
+      {% if tasks %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Minutes</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.category }}</td>
+            <td>{{ task.minutes }}</td>
+            <td>{{ task.created_at }}</td>
+            <td><a href="{{ url_for('delete_task', index=loop.index0) }}">Delete</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No tasks yet. Add one using the form above.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

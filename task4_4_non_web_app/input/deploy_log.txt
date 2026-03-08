@@ -1,0 +1,5 @@
+2026-03-06 09:10:14 INFO Docker image build started on localhost:5000
+2026-03-06 09:10:31 INFO Container created successfully
+2026-03-06 09:10:48 WARN Waiting for service to become ready
+2026-03-06 09:11:02 INFO Health check passed at http://localhost:8000/health
+2026-03-06 09:11:15 INFO Deployment finished successfully
